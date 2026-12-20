@@ -156,7 +156,7 @@ canvas{display:block;width:100%;touch-action:none}
 .sub-box input{width:76px;height:36px}
 .sub-box select{height:36px}
 
-/* ---------- Explanation Tab (Study Mode + Flashcards) ---------- */
+/* ---------- Explanation Tab (Study Mode + Quizzes + Flashcards) ---------- */
 #in-ch{
   direction:rtl;
   text-align:right;
@@ -191,12 +191,7 @@ canvas{display:block;width:100%;touch-action:none}
 }
 .ch-hero p{margin:0 auto 14px;max-width:680px;color:rgba(255,255,255,.88);font-size:.95rem}
 
-.start-row{
-  display:flex;
-  justify-content:center;
-  gap:10px;
-  flex-wrap:wrap;
-}
+.start-row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
 .start-btn{
   font-family:'Cairo','Playfair Display',sans-serif;
   font-size:1rem;
@@ -238,62 +233,37 @@ canvas{display:block;width:100%;touch-action:none}
   margin-bottom:16px;
   box-shadow:0 8px 24px rgba(0,0,0,.22);
 }
-.prog-top{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  font-size:.92rem;
-  font-weight:700;
-  margin-bottom:6px;
-}
-.prog-track{
-  width:100%;
-  height:12px;
-  background:var(--pill);
-  border-radius:999px;
-  overflow:hidden;
-}
-.prog-fill{
-  height:100%;
-  width:0%;
-  background:linear-gradient(90deg,var(--accent),var(--blue));
-  border-radius:999px;
-  transition:width .35s ease;
-}
+.prog-top{display:flex;justify-content:space-between;align-items:center;font-size:.92rem;font-weight:700;margin-bottom:6px;flex-wrap:wrap;gap:6px}
+.prog-track{width:100%;height:12px;background:var(--pill);border-radius:999px;overflow:hidden}
+.prog-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--blue));border-radius:999px;transition:width .35s ease}
 
-/* Done Checkbox inside sections (only visible in Study Mode) */
-.done-btn{
+/* Done Checkbox / Auto Badge */
+.done-btn,.auto-badge{
   display:none;
   margin-right:auto;
   font-family:'Cairo',sans-serif;
-  font-size:.86rem;
+  font-size:.84rem;
   font-weight:700;
   padding:5px 14px;
   border-radius:999px;
   border:1px solid var(--line);
   background:var(--pill);
   color:var(--ink);
-  cursor:pointer;
   transition:.2s;
 }
-.study-mode .done-btn{display:inline-flex;align-items:center;gap:6px}
-.done-btn.is-done{
+.done-btn{cursor:pointer}
+.study-mode .done-btn,.study-mode .auto-badge{display:inline-flex;align-items:center;gap:6px}
+.done-btn.is-done,.auto-badge.is-done{
   background:var(--accent);
   color:#05261a;
   border-color:var(--accent);
 }
 .ch-sec.is-done{
   border-color:var(--accent);
-  opacity:.9;
+  opacity:.92;
 }
 
-.ch-toc{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  justify-content:center;
-  margin-bottom:18px;
-}
+.ch-toc{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:18px}
 .ch-toc a{
   text-decoration:none;
   color:var(--ink);
@@ -305,11 +275,7 @@ canvas{display:block;width:100%;touch-action:none}
   font-weight:600;
   transition:.2s;
 }
-.ch-toc a:hover{
-  background:var(--pillOn);
-  color:#fff;
-  border-color:var(--pillOn);
-}
+.ch-toc a:hover{background:var(--pillOn);color:#fff;border-color:var(--pillOn)}
 
 .ch-sec{
   background:var(--card);
@@ -344,24 +310,12 @@ body:not(.light) .ch-num{color:#10104A}
 
 .ch-grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .ch-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
-.ch-mini{
-  background:var(--card-soft);
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:12px 14px;
-}
+.ch-mini{background:var(--card-soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .ch-mini h4{margin:0 0 6px;color:var(--blue);font-size:1rem}
 .ch-mini ul{margin:0;padding-right:18px}
 .ch-mini li{margin-bottom:4px;font-size:.93rem}
 
-.ch-callout{
-  border-radius:12px;
-  padding:10px 14px;
-  margin:12px 0;
-  border-right:4px solid var(--blue);
-  background:rgba(93,169,255,.12);
-  font-size:.94rem;
-}
+.ch-callout{border-radius:12px;padding:10px 14px;margin:12px 0;border-right:4px solid var(--blue);background:rgba(93,169,255,.12);font-size:.94rem}
 .ch-callout.green{border-right-color:var(--accent);background:rgba(79,227,161,.12)}
 .ch-callout.gold{border-right-color:var(--gold);background:rgba(227,178,107,.12)}
 
@@ -400,38 +354,86 @@ body:not(.light) .ch-tab-btn.active{color:#10104A}
   color:var(--ink);
 }
 
-details.ch-acc{
-  border:1px solid var(--line);
-  border-radius:12px;
-  margin-bottom:10px;
-  background:var(--card-soft);
-  overflow:hidden;
-}
+details.ch-acc{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:var(--card-soft);overflow:hidden}
 details.ch-acc summary{cursor:pointer;padding:10px 14px;font-weight:700;color:var(--gold);list-style:none}
 details.ch-acc summary::-webkit-details-marker{display:none}
 details.ch-acc[open] summary{border-bottom:1px solid var(--line);background:var(--pill)}
 details.ch-acc .acc-body{padding:10px 14px;font-size:.94rem}
 
-/* ---------- Interactive Flashcards ---------- */
-.fc-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
-  gap:14px;
-  margin-top:10px;
+/* ---------- Inline Random MCQ Quiz Box ---------- */
+.quiz-box{
+  display:none;
+  margin-top:16px;
+  padding:14px 16px;
+  border-radius:12px;
+  border:1px dashed var(--gold);
+  background:var(--card-soft);
 }
-.fc{
-  perspective:1000px;
-  height:175px;
+.study-mode .quiz-box{display:block}
+.quiz-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:10px;
+}
+.quiz-title{font-weight:800;color:var(--gold);font-size:.98rem}
+.quiz-meta{display:flex;align-items:center;gap:8px;font-size:.86rem;font-weight:700}
+.quiz-prog{
+  background:var(--pill);
+  color:var(--ink);
+  padding:3px 10px;
+  border-radius:999px;
+}
+.quiz-prog.done{background:var(--accent);color:#05261a}
+.quiz-regen{
+  font-family:'Cairo',sans-serif;
+  font-size:.8rem;
+  font-weight:700;
+  background:var(--pill);
+  color:var(--ink);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:3px 10px;
   cursor:pointer;
 }
-.fc-inner{
-  position:relative;
-  width:100%;
-  height:100%;
-  text-align:center;
-  transition:transform .55s;
-  transform-style:preserve-3d;
+.q-item{
+  margin:10px 0;
+  padding:10px 12px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  background:var(--card);
 }
+.q-item.solved{border-color:var(--accent)}
+.q-text{font-weight:700;font-size:.95rem;margin-bottom:8px;color:var(--ink)}
+.q-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.q-opt{
+  font-family:'Cairo',system-ui,sans-serif;
+  text-align:center;
+  padding:8px 10px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  background:var(--pill);
+  color:var(--ink);
+  font-size:.9rem;
+  font-weight:600;
+  cursor:pointer;
+  transition:.18s;
+  direction:ltr;
+}
+.q-opt:hover:not(:disabled){border-color:var(--gold)}
+.q-opt.correct{background:var(--accent);color:#05261a;border-color:var(--accent);font-weight:800}
+.q-opt.wrong{background:#FF5C5C;color:#fff;border-color:#FF5C5C}
+.q-opt:disabled{cursor:default}
+.q-fb{margin-top:6px;font-size:.86rem;font-weight:700;min-height:1.2em}
+.q-fb.ok{color:var(--accent)}
+.q-fb.no{color:#FF7A7A}
+
+/* ---------- Interactive Flashcards ---------- */
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:10px}
+.fc{perspective:1000px;height:175px;cursor:pointer}
+.fc-inner{position:relative;width:100%;height:100%;text-align:center;transition:transform .55s;transform-style:preserve-3d}
 .fc.flipped .fc-inner{transform:rotateY(180deg)}
 .fc-front,.fc-back{
   position:absolute;
@@ -445,20 +447,10 @@ details.ch-acc .acc-body{padding:10px 14px;font-size:.94rem}
   align-items:center;
   border:1px solid var(--line);
 }
-.fc-front{
-  background:var(--card-soft);
-  color:var(--ink);
-  font-weight:700;
-  font-size:.98rem;
-}
+.fc-front{background:var(--card-soft);color:var(--ink);font-weight:700;font-size:.98rem}
 .fc-front small{color:var(--mute);margin-top:8px;font-weight:500;font-size:.78rem}
-.fc-back{
-  background:var(--th-bg);
-  color:#fff;
-  transform:rotateY(180deg);
-  font-size:.92rem;
-  border-color:var(--gold);
-}
+.fc.seen .fc-front{border-color:var(--accent)}
+.fc-back{background:var(--th-bg);color:#fff;transform:rotateY(180deg);font-size:.92rem;border-color:var(--gold)}
 </style>
 </head>
 <body>
@@ -480,19 +472,19 @@ details.ch-acc .acc-body{padding:10px 14px;font-size:.94rem}
 <!-- Explanation Tab -->
 <div id="in-ch" style="display:none">
   <div class="ch-hero">
-    <div class="ch-badge">Electric Fields • Study Guide</div>
-    <h2>Vector Analysis — الشرح الشامل</h2>
-    <p>ملخص منظم مع فلاش كاردس تفاعلية. اضغطي <b>Start Now</b> لتحويل الشرح لتاسكات ومتابعة نسبة الإنجاز خطوة بخطوة.</p>
+    <div class="ch-badge">Electric Fields • Study Guide &amp; Random Quizzes</div>
+    <h2>Vector Analysis — الشرح التفاعلي</h2>
+    <p>اضغطي <b>Start Now</b> لفتح الـ <b>13 مهمة</b>: 6 أقسام شرح + 6 كويزات MCQ بأرقام عشوائية + الفلاش كاردس (بتتحسب تلقائي أول ما تفتحيهم كلهم).</p>
     <div class="start-row">
       <button class="start-btn" id="startStudyBtn">🚀 Start Now (Study Mode)</button>
       <button class="reset-btn" id="resetStudyBtn">إعادة التصفير ↺</button>
     </div>
   </div>
 
-  <!-- Sticky Progress Bar -->
+  <!-- Sticky Progress Bar (13 tasks total) -->
   <div id="progressBarWrap">
     <div class="prog-top">
-      <span id="progLabel">نسبة الإنجاز: 0% (0 / 7 مهام)</span>
+      <span id="progLabel">نسبة الإنجاز: 0% (0 / 13 مهمة)</span>
       <span id="progMsg" style="color:var(--accent)">يلا بينا نبدأ!</span>
     </div>
     <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
@@ -508,6 +500,7 @@ details.ch-acc .acc-body{padding:10px 14px;font-size:.94rem}
     <a href="#ch-fc">7. Flashcards</a>
   </div>
 
+  <!-- 1 -->
   <div id="ch-basics" class="ch-sec" data-task="1">
     <div class="ch-head">
       <div class="ch-num">1</div>
@@ -570,8 +563,10 @@ details.ch-acc .acc-body{padding:10px 14px;font-size:.94rem}
         </ul>
       </div>
     </div>
+    <div class="quiz-box" id="quiz-1"></div>
   </div>
 
+  <!-- 2 -->
   <div id="ch-systems" class="ch-sec" data-task="2">
     <div class="ch-head">
       <div class="ch-num">2</div>
@@ -594,8 +589,10 @@ details.ch-acc .acc-body{padding:10px 14px;font-size:.94rem}
       <strong>قاعدة الترتيب الذهبية:</strong> متجهات الوحدة مرتبة عكس عقارب الساعة، والضرب الاتجاهي لأي اتنين بالترتيب بيدي التالت بالموجب:
       $\vec{a_x}\times\vec{a_y}=\vec{a_z}$ ، $\vec{a_\rho}\times\vec{a_\phi}=\vec{a_z}$ ، $\vec{a_r}\times\vec{a_\theta}=\vec{a_\phi}$.
     </div>
+    <div class="quiz-box" id="quiz-2"></div>
   </div>
 
+  <!-- 3 -->
   <div id="ch-conv" class="ch-sec" data-task="3">
     <div class="ch-head">
       <div class="ch-num">3</div>
@@ -644,8 +641,10 @@ details.ch-acc .acc-body{padding:10px 14px;font-size:.94rem}
         </div>
       </div>
     </div>
+    <div class="quiz-box" id="quiz-3"></div>
   </div>
 
+  <!-- 4 -->
   <div id="ch-cases" class="ch-sec" data-task="4">
     <div class="ch-head">
       <div class="ch-num">4</div>
@@ -666,8 +665,10 @@ details.ch-acc .acc-body{padding:10px 14px;font-size:.94rem}
         <p style="margin:0;font-size:.93rem">حوّلي المتجهات إلى <strong>Cartesian</strong> بمصفوفة التحويل عند نقطة كل متجه ثم اعملي العمليات.</p>
       </div>
     </div>
+    <div class="quiz-box" id="quiz-4"></div>
   </div>
 
+  <!-- 5 -->
   <div id="ch-surf" class="ch-sec" data-task="5">
     <div class="ch-head">
       <div class="ch-num">5</div>
@@ -693,8 +694,10 @@ details.ch-acc .acc-body{padding:10px 14px;font-size:.94rem}
         </tbody>
       </table>
     </div>
+    <div class="quiz-box" id="quiz-5"></div>
   </div>
 
+  <!-- 6 -->
   <div id="ch-tips" class="ch-sec" data-task="6">
     <div class="ch-head">
       <div class="ch-num">6</div>
@@ -724,47 +727,48 @@ details.ch-acc .acc-body{padding:10px 14px;font-size:.94rem}
         احسبي $\cos\theta_n = \frac{\vec{A}\cdot\vec{a_n}}{|\vec{A}|}$ (لو منفرجة هاتي $180^\circ - \theta_n$)، وبعدين الزاوية مع السطح $= 90^\circ - \theta_{\text{acute}}$.
       </div>
     </details>
+    <div class="quiz-box" id="quiz-6"></div>
   </div>
 
-  <!-- Interactive Flashcards Section -->
-  <div id="ch-fc" class="ch-sec" data-task="7">
+  <!-- 7: Interactive Flashcards (Auto-tracked as Task #13) -->
+  <div id="ch-fc" class="ch-sec">
     <div class="ch-head">
       <div class="ch-num">7</div>
-      <h3>Interactive Flashcards (اضغطي على الكارت عشان يتقلب)</h3>
-      <button class="done-btn" onclick="toggleDone(this)">☐ Done</button>
+      <h3>Interactive Flashcards (اضغطي على كل الكروت لتُحسب تلقائياً)</h3>
+      <span class="auto-badge" id="fcBadge">0 / 6 كروت</span>
     </div>
     <div class="fc-grid">
-      <div class="fc" onclick="this.classList.toggle('flipped')">
+      <div class="fc" data-fc="0" onclick="flipCard(this)">
         <div class="fc-inner">
           <div class="fc-front">إمتى يكون المتجهان متعامدين؟<small>اضغطي للإجابة</small></div>
           <div class="fc-back">لما يكون حاصل الضرب القياسي بيساوي صفر:<br>$\vec{A}\cdot\vec{B} = 0$</div>
         </div>
       </div>
-      <div class="fc" onclick="this.classList.toggle('flipped')">
+      <div class="fc" data-fc="1" onclick="flipCard(this)">
         <div class="fc-inner">
           <div class="fc-front">إمتى يكون المتجهان متوازيين؟<small>اضغطي للإجابة</small></div>
           <div class="fc-back">لما يكون حاصل الضرب الاتجاهي بيساوي صفر:<br>$\vec{A}\times\vec{B} = 0$</div>
         </div>
       </div>
-      <div class="fc" onclick="this.classList.toggle('flipped')">
+      <div class="fc" data-fc="2" onclick="flipCard(this)">
         <div class="fc-inner">
           <div class="fc-front">السطح $\rho = \text{const}$ شكله إيه والعمودي عليه إيه؟<small>اضغطي للإجابة</small></div>
           <div class="fc-back">الشكل: أسطوانة (Cylinder)<br>العمودي: $\vec{a_\rho}$<br>المماس: $\vec{a_\phi}, \vec{a_z}$</div>
         </div>
       </div>
-      <div class="fc" onclick="this.classList.toggle('flipped')">
+      <div class="fc" data-fc="3" onclick="flipCard(this)">
         <div class="fc-inner">
           <div class="fc-front">السطح $\theta = \text{const}$ شكله إيه والعمودي عليه إيه؟<small>اضغطي للإجابة</small></div>
           <div class="fc-back">الشكل: مخروط (Cone)<br>العمودي: $\vec{a_\theta}$<br>المماس: $\vec{a_r}, \vec{a_\phi}$</div>
         </div>
       </div>
-      <div class="fc" onclick="this.classList.toggle('flipped')">
+      <div class="fc" data-fc="4" onclick="flipCard(this)">
         <div class="fc-inner">
           <div class="fc-front">معكوس مصفوفة التحويل $T^{-1}$ بيساوي إيه؟<small>اضغطي للإجابة</small></div>
           <div class="fc-back">بيساوي مدورها (Transpose):<br>$T^{-1} = T^T$<br>بدّلي الصفوف مع الأعمدة!</div>
         </div>
       </div>
-      <div class="fc" onclick="this.classList.toggle('flipped')">
+      <div class="fc" data-fc="5" onclick="flipCard(this)">
         <div class="fc-inner">
           <div class="fc-front">الزاوية بين متجه وسطح بتتحسب إزاي؟<small>اضغطي للإجابة</small></div>
           <div class="fc-back">بنحسب الزاوية مع العمودي الأول ($\theta_n$)، ولو حادة نطرحها من $90^\circ$:<br>$\theta_{\text{surface}} = 90^\circ - \theta_n$</div>
@@ -868,21 +872,272 @@ if(localStorage.getItem('ef_theme') === 'light'){
   themeBtn.textContent = '🌙 Dark';
 }
 
-/* ---------- Study Mode (Start Now + Progress %) ---------- */
+/* ---------- Study Mode: 13 Tasks (6 Sections + 6 Random Quizzes + 1 Flashcards) ---------- */
 let studyOn = false;
+const TOTAL_TASKS = 13;
+const quizSolvedCount = {1:0, 2:0, 3:0, 4:0, 5:0, 6:0};
+const quizDone = {1:false, 2:false, 3:false, 4:false, 5:false, 6:false};
+const seenFC = new Set();
+let fcAllDone = false;
+
 const startBtn = $('#startStudyBtn');
 const resetBtn = $('#resetStudyBtn');
 const progWrap = $('#progressBarWrap');
 const inCh = $('#in-ch');
 
+const rInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+const shuffle = arr => {
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+};
+function numOpts(ans, step=1){
+  const set = new Set([ans]);
+  while(set.size < 4){
+    const d = pick([-3,-2,-1,1,2,3]) * step;
+    set.add(+(ans + d).toFixed(2));
+  }
+  return shuffle([...set]).map(v => ({label: String(v), ok: v === ans}));
+}
+
+function buildQuizData(id){
+  if(id === 1){
+    const a1=rInt(1,5), a2=rInt(1,4), a3=rInt(0,3);
+    const b1=rInt(1,4), b2=rInt(1,5), b3=rInt(0,3);
+    const d = a1*b1 + a2*b2 + a3*b3;
+    const p1=rInt(1,4), p2=rInt(1,4), q1=rInt(5,8), q2=rInt(5,8);
+    const vx=q1-p1, vy=q2-p2;
+    const m = rInt(2,5), n = rInt(2,5), k = rInt(1,4);
+    const dot2 = m*k + n*k;
+    return [
+      {
+        q: `إذا كان A = (${a1}, ${a2}, ${a3}) و B = (${b1}, ${b2}, ${b3})، فإن حاصل الضرب القياسي A·B يساوي:`,
+        opts: numOpts(d, 2)
+      },
+      {
+        q: `متجه المسافة من النقطة A(${p1}, ${p2}, 0) إلى B(${q1}, ${q2}, 0) هو:`,
+        opts: shuffle([
+          {label: `(${vx}, ${vy}, 0)`, ok:true},
+          {label: `(${-vx}, ${-vy}, 0)`, ok:false},
+          {label: `(${p1+q1}, ${p2+q2}, 0)`, ok:false},
+          {label: `(${vx}, ${-vy}, 0)`, ok:false}
+        ])
+      },
+      {
+        q: `لو كان A = (${m}, ${n}, 0) و B = (${k}, ${k}, 0) فإن A·B = ${dot2}، وإذا كان حاصل الضرب القياسي = 0 فالمتجهان:`,
+        opts: shuffle([
+          {label: 'Perpendicular (متعامدان)', ok:true},
+          {label: 'Parallel (متوازيان)', ok:false},
+          {label: 'Equal (متساويان)', ok:false},
+          {label: 'Zero vectors', ok:false}
+        ])
+      }
+    ];
+  }
+  if(id === 2){
+    const c1 = pick([
+      {q:'ما هي حدود الزاوية θ في النظام الكروي (Spherical)؟', a:'0° ≤ θ ≤ 180°', w:['0° ≤ θ ≤ 360°','−90° ≤ θ ≤ 90°','−∞ ≤ θ ≤ ∞']},
+      {q:'ما هي حدود الزاوية φ في النظامين الأسطواني والكروي؟', a:'0° ≤ φ ≤ 360°', w:['0° ≤ φ ≤ 180°','0° ≤ φ ≤ 90°','−∞ ≤ φ ≤ ∞']}
+    ]);
+    const c2 = pick([
+      {q:'في النظام الأسطواني (Cylindrical)، ناتج a_ρ × a_φ يساوي:', a:'a_z', w:['−a_z','a_ρ','0']},
+      {q:'في النظام الكروي (Spherical)، ناتج a_r × a_θ يساوي:', a:'a_φ', w:['−a_φ','a_z','a_r']}
+    ]);
+    const c3 = pick([
+      {q:'في النظام الكارتيزي (Cartesian)، ناتج a_y × a_x يساوي:', a:'−a_z', w:['a_z','a_y','0']},
+      {q:'في النظام الكروي (Spherical)، ناتج a_θ × a_φ يساوي:', a:'a_r', w:['−a_r','a_θ','0']}
+    ]);
+    return [c1,c2,c3].map(x=>({q:x.q, opts:shuffle([{label:x.a,ok:true}, ...x.w.map(t=>({label:t,ok:false}))])}));
+  }
+  if(id === 3){
+    const pair = pick([[3,4,5],[6,8,10],[5,12,13]]);
+    const [x,y,rho] = pair;
+    const z = rInt(1,5);
+    const phi = pick([0,90,180]);
+    const R = rInt(2,7);
+    const xVal = phi===0?R:(phi===180?-R:0);
+    return [
+      {
+        q: `إذا كانت النقطة في Cartesian هي (${x}, ${y}, ${z})، فإن قيمة ρ في النظام الأسطواني تساوي:`,
+        opts: numOpts(rho, 1)
+      },
+      {
+        q: `نقطة في Cylindrical هي (ρ=${R}, φ=${phi}°, z=${z})، فإن قيمة الإحداثي x تساوي:`,
+        opts: numOpts(xVal, 1)
+      },
+      {
+        q: `معكوس مصفوفة التحويل T⁻¹ بين الأنظمة الإحداثية المتعامدة يساوي دائماً:`,
+        opts: shuffle([
+          {label: 'Tᵀ (المدوّر)', ok:true},
+          {label: '−T', ok:false},
+          {label: '2T', ok:false},
+          {label: 'I (الوحدة)', ok:false}
+        ])
+      }
+    ];
+  }
+  if(id === 4){
+    return [
+      {
+        q: 'إذا أُعطيت في المسألة نقط فقط في Spherical أو Cylindrical، ما هي أول خطوة قبل الجمع أو حساب المسافة؟',
+        opts: shuffle([
+          {label: 'Convert all points to Cartesian', ok:true},
+          {label: 'Add ρ and θ directly', ok:false},
+          {label: 'Set φ = 0°', ok:false},
+          {label: 'Ignore z component', ok:false}
+        ])
+      },
+      {
+        q: 'إذا كان لدينا متجهان عند نفس الزاوية φ في النظام الأسطواني:',
+        opts: shuffle([
+          {label: 'Operate directly without conversion', ok:true},
+          {label: 'Must convert to Spherical', ok:false},
+          {label: 'Dot product is always 0', ok:false},
+          {label: 'Cross product is impossible', ok:false}
+        ])
+      },
+      {
+        q: 'عند جمع متجهين في Spherical عند نقطتين بزاويتين مختلفتين، يجب أولاً:',
+        opts: shuffle([
+          {label: 'Transform each to Cartesian at its own point', ok:true},
+          {label: 'Add components directly', ok:false},
+          {label: 'Average the two angles', ok:false},
+          {label: 'Multiply by r', ok:false}
+        ])
+      }
+    ];
+  }
+  if(id === 5){
+    const c = rInt(2,9);
+    const s1 = pick([
+      {q:`السطح ρ = ${c} في النظام الأسطواني يمثل هندسياً:`, a:'Cylinder (أسطوانة)', w:['Plane (مستوى)','Sphere (كرة)','Cone (مخروط)']},
+      {q:`السطح r = ${c} في النظام الكروي يمثل هندسياً:`, a:'Sphere (كرة)', w:['Cylinder (أسطوانة)','Plane (مستوى)','Cone (مخروط)']}
+    ]);
+    const a1=rInt(2,8), a2=rInt(2,8), a3=rInt(2,8);
+    return [
+      {q:s1.q, opts:shuffle([{label:s1.a,ok:true}, ...s1.w.map(t=>({label:t,ok:false}))])},
+      {
+        q: `السطح θ = 30° في النظام الكروي يمثل هندسياً:`,
+        opts: shuffle([
+          {label: 'Cone (مخروط)', ok:true},
+          {label: 'Sphere (كرة)', ok:false},
+          {label: 'Cylinder (أسطوانة)', ok:false},
+          {label: 'Plane (مستوى)', ok:false}
+        ])
+      },
+      {
+        q: `للمتجه A = ${a1}a_ρ + ${a2}a_φ + ${a3}a_z عند أسطوانة ρ = ${c}، المركبة العمودية (Normal) هي:`,
+        opts: shuffle([
+          {label: `${a1} a_ρ`, ok:true},
+          {label: `${a2} a_φ`, ok:false},
+          {label: `${a3} a_z`, ok:false},
+          {label: `${a2} a_φ + ${a3} a_z`, ok:false}
+        ])
+      }
+    ];
+  }
+  // id === 6
+  const ang = pick([20,25,30,35,40,45,50,60]);
+  return [
+    {
+      q: `إذا كانت الزاوية الحادة بين المتجه والعمودي على السطح هي ${ang}°، فإن الزاوية مع السطح نفسه تساوي:`,
+      opts: numOpts(90 - ang, 5)
+    },
+    {
+      q: 'لإيجاد متجه وحدة N مماس لسطح معين، يجب أن تكون مركبته العمودية على هذا السطح مساوية لـ:',
+      opts: numOpts(0, 1)
+    },
+    {
+      q: 'لضمان أن يكون المتجه N متجه وحدة (Unit Vector)، نطبّق الشرط:',
+      opts: shuffle([
+        {label: '|N| = 1', ok:true},
+        {label: '|N| = 0', ok:false},
+        {label: 'N · F = 1', ok:false},
+        {label: 'N × F = 0', ok:false}
+      ])
+    }
+  ];
+}
+
+function renderQuiz(id){
+  const box = document.getElementById('quiz-'+id);
+  quizSolvedCount[id] = 0;
+  quizDone[id] = false;
+  const qs = buildQuizData(id);
+  box.innerHTML = `
+    <div class="quiz-top">
+      <div class="quiz-title">📝 كويز سريع على الجزء ${id} (3 أسئلة عشوائية)</div>
+      <div class="quiz-meta">
+        <span class="quiz-prog" id="qprog-${id}">0 / 3</span>
+        <button class="quiz-regen" onclick="renderQuiz(${id});updateProgress()">أرقام جديدة ↻</button>
+      </div>
+    </div>
+    ${qs.map((item, qi) => `
+      <div class="q-item" id="qi-${id}-${qi}">
+        <div class="q-text">${qi+1}) ${item.q}</div>
+        <div class="q-opts">
+          ${item.opts.map(o => `<button class="q-opt" data-ok="${o.ok?1:0}" onclick="answerQ(${id},${qi},this)">${o.label}</button>`).join('')}
+        </div>
+        <div class="q-fb" id="qfb-${id}-${qi}"></div>
+      </div>
+    `).join('')}
+  `;
+}
+
+function answerQ(id, qi, btn){
+  const item = document.getElementById(`qi-${id}-${qi}`);
+  if(item.classList.contains('solved')) return;
+  const fb = document.getElementById(`qfb-${id}-${qi}`);
+  if(btn.dataset.ok === '1'){
+    item.classList.add('solved');
+    btn.classList.add('correct');
+    item.querySelectorAll('.q-opt').forEach(b => b.disabled = true);
+    fb.className = 'q-fb ok';
+    fb.textContent = '✓ إجابة صح! برافو عليكي';
+    quizSolvedCount[id]++;
+    const prog = document.getElementById(`qprog-${id}`);
+    prog.textContent = `${quizSolvedCount[id]} / 3`;
+    if(quizSolvedCount[id] === 3){
+      quizDone[id] = true;
+      prog.classList.add('done');
+      prog.textContent = '3 / 3 ✓ Done';
+    }
+    updateProgress();
+  } else {
+    btn.classList.add('wrong');
+    fb.className = 'q-fb no';
+    fb.textContent = '✗ غلط، حاولي تاني!';
+    setTimeout(() => btn.classList.remove('wrong'), 700);
+  }
+}
+
+function flipCard(el){
+  el.classList.toggle('flipped');
+  const idx = el.dataset.fc;
+  if(!seenFC.has(idx)){
+    seenFC.add(idx);
+    el.classList.add('seen');
+    const badge = $('#fcBadge');
+    badge.textContent = `${seenFC.size} / 6 كروت`;
+    if(seenFC.size === 6 && !fcAllDone){
+      fcAllDone = true;
+      badge.classList.add('is-done');
+      badge.textContent = '6 / 6 ✓ Done';
+      $('#ch-fc').classList.add('is-done');
+    }
+    updateProgress();
+  }
+}
+
 function updateProgress(){
-  const secs = [...inCh.querySelectorAll('.ch-sec[data-task]')];
-  const done = secs.filter(s => s.classList.contains('is-done')).length;
-  const total = secs.length;
-  const pct = total ? Math.round((done / total) * 100) : 0;
+  const secsDone = [...inCh.querySelectorAll('.ch-sec[data-task]')].filter(s => s.classList.contains('is-done')).length;
+  const quizzesDone = Object.values(quizDone).filter(Boolean).length;
+  const done = secsDone + quizzesDone + (fcAllDone ? 1 : 0);
+  const pct = Math.round((done / TOTAL_TASKS) * 100);
   $('#progFill').style.width = pct + '%';
-  $('#progLabel').textContent = `نسبة الإنجاز: ${pct}% (${done} / ${total} مهام)`;
-  const msg = pct === 0 ? 'يلا بينا نبدأ!' : pct < 50 ? 'بداية ممتازة، كمّلي!' : pct < 100 ? 'قربتي تخلصي الشابتر!' : '🎉 عاش! خلصتي كل المهام 100%';
+  $('#progLabel').textContent = `نسبة الإنجاز: ${pct}% (${done} / ${TOTAL_TASKS} مهمة)`;
+  const msg = pct === 0 ? 'يلا بينا نبدأ!' : pct < 40 ? 'بداية ممتازة، كمّلي!' : pct < 80 ? 'عاش جداً، قربتي!' : pct < 100 ? 'فاضل حاجة بسيطة!' : '🎉 ممتازة! خلصتي كل الـ 13 مهمة 100%';
   $('#progMsg').textContent = msg;
 }
 
@@ -893,15 +1148,27 @@ startBtn.onclick = () => {
   resetBtn.style.display = studyOn ? 'inline-block' : 'none';
   startBtn.classList.toggle('active', studyOn);
   startBtn.textContent = studyOn ? '✓ Study Mode Active' : '🚀 Start Now (Study Mode)';
+  if(studyOn){
+    for(let i=1;i<=6;i++){
+      if(!document.getElementById('quiz-'+i).innerHTML.trim()) renderQuiz(i);
+    }
+  }
   updateProgress();
 };
 
 resetBtn.onclick = () => {
-  inCh.querySelectorAll('.ch-sec[data-task]').forEach(s => s.classList.remove('is-done'));
+  inCh.querySelectorAll('.ch-sec').forEach(s => s.classList.remove('is-done'));
   inCh.querySelectorAll('.done-btn').forEach(b => {
     b.classList.remove('is-done');
     b.textContent = '☐ Done';
   });
+  for(let i=1;i<=6;i++) renderQuiz(i);
+  seenFC.clear();
+  fcAllDone = false;
+  document.querySelectorAll('.fc').forEach(c => c.classList.remove('seen','flipped'));
+  const badge = $('#fcBadge');
+  badge.classList.remove('is-done');
+  badge.textContent = '0 / 6 كروت';
   updateProgress();
 };
 
